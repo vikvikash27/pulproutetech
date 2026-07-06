@@ -1,0 +1,2 @@
+[db] MongoDB connection failed: querySrv ENOTFOUND _mongodb._tcp.cluster.mongodb.net
+[db] Server will continue in offline mode (routes will 500).
