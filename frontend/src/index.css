@@ -2,39 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    -webkit-tap-highlight-color: transparent;
-    scroll-behavior: smooth;
-  }
-  body {
-    font-feature-settings: "cv11", "ss01";
-  }
-  h1, h2, h3, h4 {
-    @apply font-display tracking-tight text-ink;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #0a0a0a;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0a0a0a;
+  color: #f8fafc;
+  font-feature-settings: "cv11", "ss01";
+  min-height: 100vh;
 }
 
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
   }
+
+  .section-y {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500;
+    @apply inline-flex items-center justify-center gap-2 rounded-[6px] px-6 py-3 text-[15px] font-[500] [transition:background-color_0.2s_ease,color_0.2s_ease,border-color_0.2s_ease] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-500 focus-visible:ring-offset-surface cursor-pointer select-none;
   }
+
   .btn-primary {
-    @apply btn bg-primary-500 text-white hover:bg-primary-600 active:bg-primary-700 shadow-soft;
+    @apply btn bg-white text-black hover:bg-[#7c3aed] hover:text-white border-0;
   }
+
+  .btn-secondary,
   .btn-ghost {
-    @apply btn bg-white text-ink ring-1 ring-primary-100 hover:bg-primary-50;
+    @apply btn bg-transparent text-white border border-white/30 hover:border-white/60 hover:!bg-transparent;
   }
+
   .btn-whatsapp {
-    @apply btn bg-accent text-white hover:bg-accent-dark shadow-soft;
+    @apply btn bg-accent text-white hover:bg-accent-dark;
   }
-  .card {
-    @apply rounded-2xl bg-white shadow-card ring-1 ring-primary-50;
+
+  .card-dark {
+    @apply rounded-2xl bg-surface-card border border-line;
   }
-  .pill {
-    @apply inline-flex items-center gap-2 rounded-full bg-primary-50 px-3 py-1 text-xs font-medium text-primary-700;
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-widest text-primary-400;
+  }
+
+  .hairline {
+    @apply border-t border-white/10;
   }
 }

@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Menu, X, ChevronDown, MessageCircle } from "lucide-react";
 import { BRAND, waLink } from "../config/brand.js";
@@ -7,6 +7,13 @@ const productLinks = [
   { to: "/products/routebot", label: "RouteBot" },
   { to: "/products/schoolflow", label: "SchoolFlow" },
   { to: "/products/padhai", label: "PadhAI" },
+];
+
+const navLinks = [
+  { label: "Products", children: productLinks, dropdown: true },
+  { to: "/services", label: "Services", anchor: false },
+  { to: "/#solutions", label: "Solutions", anchor: true },
+  { to: "/#about", label: "About", anchor: true },
 ];
 
 function ProductsDropdown({ onLinkClick }) {
@@ -19,21 +26,24 @@ function ProductsDropdown({ onLinkClick }) {
     >
       <button
         type="button"
-        className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink"
+        className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
         Products <ChevronDown size={14} />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-40 mt-1 w-48 rounded-xl bg-white p-2 shadow-card ring-1 ring-primary-50">
+        <div className="absolute left-0 top-full z-50 mt-1 w-48 rounded-xl border border-line bg-surface-card p-2">
           {productLinks.map((p) => (
             <NavLink
               key={p.to}
               to={p.to}
               onClick={onLinkClick}
               className={({ isActive }) =>
-                `block rounded-lg px-3 py-2 text-sm hover:bg-primary-50 ${isActive ? "bg-primary-50 text-primary-700" : "text-ink-muted"
+                `block rounded-lg px-3 py-2 text-sm transition-colors ${
+                  isActive
+                    ? "bg-white/5 text-primary-400"
+                    : "text-ink-muted hover:bg-white/5 hover:text-ink"
                 }`
               }
             >
@@ -48,128 +58,104 @@ function ProductsDropdown({ onLinkClick }) {
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   return (
-    <>
-      <header className="sticky top-0 z-50 border-b border-primary-50 bg-white/85 backdrop-blur">
-        <div className="container-page flex h-16 items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
-            <span className="grid h-8 w-8 place-items-center rounded-xl bg-primary-500 text-white">
-              P
-            </span>
-            <span>{BRAND.name}</span>
-          </Link>
+    <header className="sticky top-0 z-50 border-b border-line bg-surface/80 backdrop-blur-md">
+      <div className="container-page flex h-16 items-center justify-between">
+        <Link to="/" className="flex items-center gap-2 font-display text-base font-bold tracking-tight">
+          <span className="grid h-7 w-7 place-items-center rounded-md bg-primary-500 text-white text-xs">P</span>
+          <span>{BRAND.name}</span>
+        </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
-            <ProductsDropdown onLinkClick={() => setMobileOpen(false)} />
-            <NavLink
-              to="/services"
-              className={({ isActive }) =>
-                `px-3 py-2 text-sm font-medium ${isActive ? "text-ink" : "text-ink-muted hover:text-ink"
-                }`
-              }
-            >
-              Services
-            </NavLink>
-            <a
-              href="/#demo"
-              className="px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink"
-            >
-              Demo
-            </a>
-            <NavLink
-              to="/contact"
-              className={({ isActive }) =>
-                `px-3 py-2 text-sm font-medium ${isActive ? "text-ink" : "text-ink-muted hover:text-ink"
-                }`
-              }
-            >
-              Contact
-            </NavLink>
-          </nav>
-
-          <div className="hidden items-center gap-2 md:flex">
-            <a
-              href={waLink("Hi! I'd like to know more.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              <MessageCircle size={16} /> WhatsApp
-            </a>
-          </div>
-
-          <button
-            type="button"
-            className="grid h-10 w-10 place-items-center rounded-xl text-ink-muted md:hidden"
-            aria-label="Toggle menu"
-            onClick={() => setMobileOpen((v) => !v)}
+        <nav className="hidden items-center gap-1 md:flex">
+          <ProductsDropdown onLinkClick={() => setMobileOpen(false)} />
+          <NavLink
+            to="/services"
+            className={({ isActive }) =>
+              `px-3 py-2 text-sm font-medium transition-colors ${
+                isActive ? "text-ink" : "text-ink-muted hover:text-ink"
+              }`
+            }
           >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+            Services
+          </NavLink>
+          <a href="/#solutions" className="px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink">
+            Solutions
+          </a>
+          <a href="/#about" className="px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink">
+            About
+          </a>
+        </nav>
+
+        <div className="hidden items-center gap-3 md:flex">
+          <a
+            href={waLink("Hi! I'd like to know more.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted hover:text-ink"
+          >
+            <MessageCircle size={16} className="text-accent" />
+            WhatsApp
+          </a>
+          <Link to="/contact" className="btn-primary">Get Started</Link>
         </div>
 
-        {mobileOpen && (
-          <div className="border-t border-primary-50 bg-white md:hidden">
-            <div className="container-page flex flex-col py-3">
-              <div className="mb-2 px-3 pt-2 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
-                Products
-              </div>
-              {productLinks.map((p) => (
-                <NavLink
-                  key={p.to}
-                  to={p.to}
-                  className="rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-primary-50"
-                >
-                  {p.label}
-                </NavLink>
-              ))}
+        <button
+          type="button"
+          className="grid h-10 w-10 place-items-center rounded-md text-ink-muted md:hidden"
+          aria-label="Toggle menu"
+          onClick={() => setMobileOpen((v) => !v)}
+        >
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <div className="border-t border-line bg-surface md:hidden">
+          <div className="container-page flex flex-col py-3">
+            <div className="mb-1 px-3 pt-2 text-xs font-medium uppercase tracking-widest text-ink-subtle">
+              Products
+            </div>
+            {productLinks.map((p) => (
               <NavLink
-                to="/services"
-                className="rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-primary-50"
+                key={p.to}
+                to={p.to}
+                className="rounded-md px-3 py-2 text-sm text-ink-muted hover:bg-white/5"
               >
-                Services
+                {p.label}
               </NavLink>
-              <a
-                href="/#demo"
-                className="rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-primary-50"
-              >
-                Demo
-              </a>
-              <NavLink
-                to="/contact"
-                className="rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-primary-50"
-              >
-                Contact
-              </NavLink>
+            ))}
+            <NavLink to="/services" className="rounded-md px-3 py-2 text-sm text-ink-muted hover:bg-white/5">
+              Services
+            </NavLink>
+            <a href="/#solutions" className="rounded-md px-3 py-2 text-sm text-ink-muted hover:bg-white/5">
+              Solutions
+            </a>
+            <a href="/#about" className="rounded-md px-3 py-2 text-sm text-ink-muted hover:bg-white/5">
+              About
+            </a>
+            <div className="mt-3 flex items-center gap-2">
+              <Link to="/contact" className="btn-primary flex-1">Get Started</Link>
               <a
                 href={waLink("Hi! I'd like to know more.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp mt-3"
+                aria-label="WhatsApp"
+                className="btn-whatsapp"
               >
-                <MessageCircle size={16} /> WhatsApp
+                <MessageCircle size={16} />
               </a>
             </div>
           </div>
-        )}
-      </header>
-
-      {/* Mobile floating WhatsApp action */}
-      <a
-        href={waLink("Hi! I'd like to know more.")}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-accent text-white shadow-card transition-transform hover:scale-105 md:hidden"
-      >
-        <MessageCircle size={26} />
-      </a>
-    </>
+        </div>
+      )}
+    </header>
   );
 }

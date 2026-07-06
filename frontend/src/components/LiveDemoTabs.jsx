@@ -74,9 +74,9 @@ function ScreenshotWalkthrough({ demo }) {
   const current = demo.screens[step];
   const Icon = current.icon;
   return (
-    <div className="rounded-2xl bg-white p-4 ring-1 ring-primary-50 shadow-soft sm:p-6">
+    <div className="rounded-2xl bg-surface-card border border-line p-4 sm:p-6">
       <div className="mx-auto flex max-w-md flex-col items-center">
-        <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-2xl bg-surface-alt ring-1 ring-primary-50">
+        <div className="flex h-48 w-full max-w-xs items-center justify-center rounded-2xl border border-line bg-white/[0.020]">
           <Icon size={48} className="text-primary-500" />
         </div>
         <div className="mt-4 text-center">
@@ -120,8 +120,8 @@ export default function LiveDemoTabs({ mode = "screenshots", product }) {
             onClick={() => setActive(slug)}
             className={`whitespace-nowrap rounded-xl px-4 py-3 text-left text-sm font-semibold transition-all ${
               active === slug
-                ? "bg-primary-500 text-white shadow-soft"
-                : "bg-white text-ink-muted ring-1 ring-primary-50 hover:bg-primary-50"
+                ? "bg-primary-500 text-white"
+                : "bg-surface-card text-ink-muted border border-line hover:bg-white/5"
             }`}
           >
             {DEMOS[slug].label}
@@ -134,7 +134,7 @@ export default function LiveDemoTabs({ mode = "screenshots", product }) {
           <iframe
             title={`${current.label} demo`}
             src={`/demos/${active}`}
-            className="h-[420px] w-full rounded-2xl border border-primary-50 bg-white"
+            className="h-[420px] w-full rounded-2xl border border-line bg-surface-card"
             loading="lazy"
           />
         ) : (

@@ -10,9 +10,9 @@ export default {
           200: "#b3bdff",
           300: "#8a96ff",
           400: "#6b6dfa",
-          500: "#4f46e5",
-          600: "#3a2fc4",
-          700: "#2e26a3",
+          500: "#6366f1",
+          600: "#4f46e5",
+          700: "#3a2fc4",
           800: "#241f80",
           900: "#1a1660",
           950: "#0d0a3a",
@@ -22,18 +22,20 @@ export default {
           dark: "#128C7E",
         },
         ink: {
-          DEFAULT: "#0b0a1a",
-          muted: "#4b4a63",
-          subtle: "#7a7895",
+          DEFAULT: "#f8fafc",
+          muted: "#94a3b8",
+          subtle: "#64748b",
         },
         surface: {
-          DEFAULT: "#ffffff",
-          alt: "#f6f7fb",
-          dark: "#0d0a3a",
+          DEFAULT: "#0a0a0a",
+          alt: "#0e0e0e",
+          card: "#111111",
+          dark: "#060606",
         },
+        line: "rgba(255,255,255,0.08)",
       },
       fontFamily: {
-        display: ["Space Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         sans: [
           "Inter",
           "ui-sans-serif",
@@ -52,7 +54,7 @@ export default {
         ],
       },
       borderRadius: {
-        xl: "1rem",
+        xl: "0.875rem",
         "2xl": "1.25rem",
       },
       spacing: {
@@ -65,16 +67,28 @@ export default {
         8: "4rem",
         10: "5rem",
         12: "6rem",
+        14: "7rem",
         16: "8rem",
         20: "10rem",
         24: "12rem",
+        30: "15rem",
       },
       maxWidth: {
-        container: "1200px",
+        container: "1120px",
+      },
+      letterSpacing: {
+        tightest: "-0.03em",
+        tighter: "-0.02em",
+      },
+      lineHeight: {
+        hero: "1.1",
+        section: "1.2",
+        body: "1.7",
       },
       boxShadow: {
-        card: "0 10px 30px -12px rgba(15, 12, 60, 0.18)",
-        soft: "0 4px 16px -8px rgba(15, 12, 60, 0.10)",
+        card: "0 0 0 1px rgba(255,255,255,0.08)",
+        glow: "0 0 60px -6px rgba(99,102,241,0.15)",
+        soft: "0 0 0 1px rgba(99,102,241,0.12)",
       },
       keyframes: {
         cursorBlink: {
@@ -82,7 +96,7 @@ export default {
           "50%, 100%": { opacity: 0 },
         },
         fadeUp: {
-          "0%": { opacity: 0, transform: "translateY(8px)" },
+          "0%": { opacity: 0, transform: "translateY(12px)" },
           "100%": { opacity: 1, transform: "translateY(0)" },
         },
       },
